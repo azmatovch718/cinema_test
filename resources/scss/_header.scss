@@ -1,0 +1,117 @@
+@use 'variables' as *;
+
+.site-header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: $dark;
+    border-bottom: 1px solid rgba(#fff, .06);
+}
+
+.site-header .wrap {
+    max-width: $max-w;
+    margin: 0 auto;
+    padding: 0 24px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: $text-light;
+    text-decoration: none;
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -.4px;
+
+    svg { color: $red; }
+}
+
+.main-nav {
+    display: flex;
+    gap: 2px;
+    margin-left: 20px;
+
+    a {
+        padding: 7px 14px;
+        color: rgba(#fff, .65);
+        text-decoration: none;
+        font-size: .88rem;
+        font-weight: 500;
+        border-radius: $rad-sm;
+        transition: color $ease, background $ease;
+
+        &:hover, &.is-active {
+            color: #fff;
+            background: rgba(#fff, .07);
+        }
+    }
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: auto;
+}
+
+.login-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 14px;
+    color: rgba(#fff, .75);
+    text-decoration: none;
+    font-size: .85rem;
+    font-weight: 500;
+    transition: color $ease;
+
+    &:hover { color: #fff; }
+}
+
+.btn-ticket {
+    padding: 9px 20px;
+    background: $red;
+    color: #fff;
+    border: none;
+    border-radius: $pill;
+    font-size: .85rem;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba($red, .3);
+    transition: background $ease, transform $ease;
+
+    &:hover {
+        background: $red-dark;
+        transform: translateY(-1px);
+    }
+}
+
+.burger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+
+    span {
+        width: 22px;
+        height: 2px;
+        background: $text-light;
+        border-radius: 2px;
+    }
+
+    @media (max-width: $tablet) {
+        display: flex;
+    }
+}
+
+@media (max-width: $tablet) {
+    .main-nav, .login-link { display: none; }
+}

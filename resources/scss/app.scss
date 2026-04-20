@@ -1,0 +1,214 @@
+@use 'variables' as *;
+@use 'header';
+@use 'movie-card';
+@use 'footer';
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    font-family: $font;
+    background: $light-bg;
+    color: $text;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* --- banner --- */
+.banner {
+    position: relative;
+    height: 500px;
+    margin-top: 64px;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    background: $dark-deep;
+}
+
+.banner__bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center 30%;
+    background-repeat: no-repeat;
+
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+            to top,
+            rgba($dark, .94) 0%,
+            rgba($dark, .35) 45%,
+            rgba($dark, .15) 100%
+        );
+    }
+}
+
+.banner__inner {
+    position: relative;
+    max-width: $max-w;
+    margin: 0 auto;
+    padding: 0 24px 50px;
+    width: 100%;
+}
+
+.banner__label {
+    display: inline-block;
+    padding: 4px 13px;
+    background: $red;
+    color: #fff;
+    font-size: .7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .8px;
+    border-radius: $pill;
+    margin-bottom: 14px;
+}
+
+.banner__title {
+    font-size: 2.6rem;
+    font-weight: 800;
+    color: #fff;
+    margin: 0 0 10px;
+    max-width: 580px;
+    line-height: 1.15;
+}
+
+.banner__meta {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+
+    span {
+        color: rgba(#fff, .65);
+        font-size: .88rem;
+    }
+
+    .rating {
+        color: $gold;
+        font-weight: 700;
+    }
+}
+
+.banner__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 12px 26px;
+    background: $red;
+    color: #fff;
+    border: none;
+    border-radius: $pill;
+    font-size: .92rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba($red, .35);
+    transition: background $ease, transform $ease;
+
+    &:hover {
+        background: $red-dark;
+        transform: translateY(-2px);
+    }
+}
+
+@media (max-width: $tablet) {
+    .banner { height: 400px; }
+    .banner__title { font-size: 2rem; }
+}
+@media (max-width: $mobile) {
+    .banner { height: 340px; }
+    .banner__title { font-size: 1.5rem; }
+}
+
+/* --- date tabs --- */
+.date-filter {
+    background: #fff;
+    border-bottom: 1px solid $border;
+    position: sticky;
+    top: 64px;
+    z-index: 50;
+    box-shadow: 0 2px 6px rgba(0,0,0,.04);
+}
+
+.date-filter__list {
+    max-width: $max-w;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+
+    &::-webkit-scrollbar { display: none; }
+}
+
+.date-filter__btn {
+    padding: 9px 18px;
+    background: $light-bg;
+    border: 1px solid $border;
+    color: $text-secondary;
+    font-size: .83rem;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    border-radius: $pill;
+    transition: all $ease;
+
+    &:hover {
+        border-color: rgba($red, .3);
+        color: $red;
+        background: rgba($red, .04);
+    }
+
+    &.active {
+        background: $red;
+        border-color: $red;
+        color: #fff;
+    }
+}
+
+/* --- afisha --- */
+.afisha {
+    padding: 44px 0 68px;
+}
+
+.afisha__wrap {
+    max-width: $max-w;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.afisha__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 26px;
+
+    h2 {
+        font-size: 1.4rem;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    a {
+        color: $red;
+        font-size: .84rem;
+        font-weight: 600;
+        text-decoration: none;
+        &:hover { text-decoration: underline; }
+    }
+}
+
+.afisha__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+
+    @media (max-width: $desktop) { grid-template-columns: repeat(3, 1fr); }
+    @media (max-width: $tablet) { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    @media (max-width: $mobile) { grid-template-columns: 1fr; }
+}

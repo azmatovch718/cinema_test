@@ -1,0 +1,125 @@
+@use 'variables' as *;
+
+.site-footer {
+    background: $dark;
+    padding: 50px 0 0;
+}
+
+.site-footer .wrap {
+    max-width: $max-w;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+    gap: 44px;
+
+    @media (max-width: $tablet) {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+    }
+    @media (max-width: $mobile) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.footer-col h4 {
+    color: #fff;
+    font-size: .82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+    margin: 0 0 18px;
+}
+
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-col li { margin-bottom: 11px; }
+
+.footer-col a {
+    color: rgba(#fff, .55);
+    text-decoration: none;
+    font-size: .84rem;
+    transition: color $ease;
+
+    &:hover { color: #fff; }
+}
+
+.footer-brand .logo {
+    margin-bottom: 14px;
+}
+
+.footer-brand p,
+.footer-brand a {
+    color: rgba(#fff, .55);
+    font-size: .83rem;
+    margin: 0 0 7px;
+    display: block;
+    text-decoration: none;
+}
+
+.footer-brand .hours {
+    margin-top: 10px;
+    color: rgba(#fff, .45);
+    font-size: .78rem;
+
+    strong {
+        display: block;
+        color: rgba(#fff, .75);
+        font-weight: 600;
+        margin-bottom: 2px;
+    }
+}
+
+.footer-socials {
+    display: flex;
+    gap: 9px;
+    margin-top: 18px;
+
+    a {
+        width: 34px; height: 34px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(#fff, .07);
+        border-radius: 50%;
+        color: rgba(#fff, .65);
+        transition: background $ease, color $ease;
+
+        &:hover {
+            background: $red;
+            color: #fff;
+        }
+    }
+}
+
+.footer-payments {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+.footer-bottom {
+    max-width: $max-w;
+    margin: 44px auto 0;
+    padding: 18px 24px;
+    border-top: 1px solid rgba(#fff, .07);
+    display: flex;
+    justify-content: space-between;
+
+    p {
+        color: rgba(#fff, .35);
+        font-size: .78rem;
+        margin: 0;
+    }
+
+    @media (max-width: $mobile) {
+        flex-direction: column;
+        gap: 6px;
+        text-align: center;
+    }
+}
